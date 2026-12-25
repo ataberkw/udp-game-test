@@ -10,8 +10,10 @@ Ham paket yollamaz: bağlantıyı kurar, giriş yapar, haritayı indirir ve oyun
 Yalnızca Python 3.8 veya üstü gerekir, başka kurulum yoktur.
 
 ```
-python udp_game_test.py SUNUCU_IP 29871
+python udp_game_test.py SUNUCU_IP 29881
 ```
+
+Program yazdığınız adrese doğrudan UDP ile bağlanır. Arada tünel veya vekil sunucu kullanmaz. Port yazmazsanız 29881 kullanılır.
 
 macOS ve Linux'ta `python3` yazın. Test yaklaşık 40 saniye sürer.
 
@@ -39,7 +41,7 @@ Bu bir tahmindir. Kesin sayı için aynı anda sunucuda da sayın.
 Test sürerken sunucuda root olarak çalıştırın (`tcpdump` gerekir):
 
 ```
-./count_on_server.sh 29871 50
+./count_on_server.sh 29881 50
 ```
 
 Her IP adresi için sunucunun ağ kartına ulaşan paket sayısını yazar.

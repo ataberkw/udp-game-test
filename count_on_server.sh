@@ -1,7 +1,7 @@
 #!/bin/bash
 # Run on the server as root while a test runs: counts the packets that really arrive.
 # Usage: ./count_on_server.sh [PORT] [SECONDS]
-PORT=${1:-29871}; SECONDS_TO_RUN=${2:-50}
+PORT=${1:-29881}; SECONDS_TO_RUN=${2:-50}
 DEV=$(ip -o route get 1.1.1.1 | grep -oP 'dev \K\S+')
 echo "Counting UDP port $PORT on $DEV for $SECONDS_TO_RUN s..."
 timeout "$SECONDS_TO_RUN" tcpdump -ni "$DEV" -q "udp port $PORT" 2>/dev/null |

@@ -144,7 +144,7 @@ def share(player):
 def main():
     parser = argparse.ArgumentParser(description="UDP packet loss test with the real game protocol (one player)")
     parser.add_argument("host")
-    parser.add_argument("port", nargs="?", type=int, default=29871)
+    parser.add_argument("port", nargs="?", type=int, default=29881)
     parser.add_argument("--seconds", type=int, default=40)
     args = parser.parse_args()
     player = Player(args.host, args.port, "Bot%d" % random.randrange(10000, 99999))
